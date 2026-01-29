@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Days of Us | Eaman & Shams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff5fa2; --gold: #ffd700; --dark: #0a0a1a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: #000; color: white; height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+
+        .step { display: none; position: absolute; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; animation: zoomIn 0.6s ease-out; }
+        .active { display: flex; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+
+        /* Step 1: Big Intro */
+        #step1 { background: radial-gradient(circle, #3a002a, #000); }
+        .hero-title { font-family: 'Great Vibes'; font-size: 5rem; color: var(--gold); text-shadow: 0 0 20px var(--pink); }
+
+        /* Step 2: BIG POLAROID (Image Frame) */
+        #step2 { background: #1a1a2e; }
+        .polaroid {
+            background: white; padding: 15px 15px 60px 15px; 
+            width: 90%; max-width: 380px; /* Bada Size */
+            box-shadow: 0 20px 60px rgba(255, 95, 162, 0.4); transform: rotate(-2deg);
+        }
+        .polaroid img { width: 100%; height: 450px; object-fit: cover; border: 1px solid #ddd; display: block; }
+        .polaroid-text { font-family: 'Great Vibes'; color: #333; font-size: 2.2rem; margin-top: 10px; }
+
+        /* Step 3: Envelope */
+        #step3 { background: #f7f3e9; color: #333; }
+        .envelope { width: 280px; height: 180px; background: #e0d9cc; position: relative; cursor: pointer; border-radius: 0 0 10px 10px; }
+        .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 100px solid #d4cbb9; transition: 0.5s; transform-origin: top; }
+        .open .flap { transform: rotateX(180deg); }
+
+        /* Step 4: Compliment Cards */
+        .comp-card { background: rgba(255,255,255,0.2); width: 85%; padding: 20px; margin: 12px; border-radius: 15px; border: 2px solid var(--gold); font-size: 1.2rem; cursor: pointer; }
+
+        /* Step 6: BIG Letter */
+        #step6 { background: #fffaf0; color: #222; }
+        #typewriter { font-family: 'Great Vibes'; font-size: 2.5rem; line-height: 1.3; width: 90%; max-width: 600px; font-weight: bold; }
+
+        /* Buttons */
+        .btn {
+            margin-top: 30px; padding: 18px 55px; background: var(--pink); border: none;
+            color: white; border-radius: 50px; font-weight: bold; font-size: 1.4rem; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,95,162,0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="music" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <div class="step active" id="step1">
+        <h3 style="letter-spacing: 6px; color: var(--pink);">PRESENTING</h3>
+        <h1 class="hero-title">30 Days of Us</h1>
+        <p style="font-size: 1.5rem; margin-top: 10px;">For Eaman Malik with Love ❤️</p>
+        <button class="btn" onclick="nextStep(2)">Watch our Story ➜</button>
+    </div>
+
+    <div class="step" id="step2">
+        <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Where it all began... ❤️</h2>
+        <div class="polaroid">
+            <img src="chat.jpg" alt="Memory Screenshot">
+            <p class="polaroid-text">The Beginning</p>
+        </div>
+        <button class="btn" onclick="nextStep(3)">Continue ➜</button>
+    </div>
+
+    <div class="step" id="step3">
+        <h1 style="margin-bottom: 20px; font-size: 2.5rem;">A Surprise Note ✉️</h1>
+        <div class="envelope" id="env" onclick="this.classList.add('open'); document.getElementById('btn3').style.display='block';">
+            <div class="flap"></div>
+            <p style="padding-top: 80px; font-weight: bold; font-size: 1.3rem;">Tap to Open</p>
+        </div>
+        <button class="btn" id="btn3" style="display:none;" onclick="nextStep(4)">Unlock ➜</button>
+    </div>
+
+    <div class="step" id="step4">
+        <h2 style="margin-bottom: 20px; font-size: 2rem;">Tap my thoughts ✨</h2>
+        <div class="comp-card" onclick="this.innerText='Aap meri life ka sukoon ho ❤️'">Reveal 1</div>
+        <div class="comp-card" onclick="this.innerText='Hamare 30 din mere liye best hain ✨'">Reveal 2</div>
+        <div class="comp-card" onclick="this.innerText='Shams + Eaman = Hamesha 💍'">Reveal 3</div>
+        <button class="btn" onclick="nextStep(5)">One Question... ➜</button>
+    </div>
+
+    <div class="step" id="step5">
+        <img src="sad.gif" style="width: 200px; border-radius: 20px;">
+        <h2 style="font-size: 2.2rem; margin: 25px 0;">Will you stay with me forever? 🥺</h2>
+        <button class="btn" style="background: #2ecc71;" onclick="nextStep(6)">YES! ❤️</button>
+        <button class="btn" style="background: #e74c3c; margin-left: 15px;" id="noBtn" onmouseover="moveNo(this)">No</button>
+    </div>
+
+    <div class="step" id="step6">
+        <div id="typewriter"></div>
+        <button class="btn" id="btn6" style="display:none;" onclick="nextStep(7)">Finale 🎉</button>
+    </div>
+
+    <div class="step" id="step7">
+        <h1 style="font-family: 'Great Vibes'; font-size: 5rem; color: var(--gold);">Happy 1 Month!</h1>
+        <img src="hug.gif" style="width: 250px; margin: 20px 0; border-radius: 20px;">
+        <p style="font-size: 1.8rem;">Eaman Malik ❤️ Shams</p>
+        <p style="margin-top: 10px; opacity: 0.8;">I am yours, Forever.</p>
+        <button class="btn" onclick="location.reload()">Replay Love</button>
+    </div>
+
+    <script>
+        let current = 1;
+        function nextStep(n) {
+            if(n === 2) document.getElementById('music').play();
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${n}`).classList.add('active');
+            current = n;
+            if(n === 6) runLetter();
+        }
+
+        function moveNo(btn) {
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 70 + 'vw';
+            btn.style.top = Math.random() * 70 + 'vh';
+        }
+
+        function runLetter() {
+            const msg = "Dear Eaman Malik... Shams hamesha se jaanta tha ki aap mere liye bani ho. In 30 dinon ne mere dil mein aapke liye itni jagah bana li hai ki ab aapke bina rehna namumkin hai. I Love You so much, My Queen! ❤️";
+            let i = 0;
+            function type() {
+                if(i < msg.length) {
+                    document.getElementById('typewriter').innerHTML += msg.charAt(i);
+                    i++; setTimeout(type, 60);
+                } else { document.getElementById('btn6').style.display = 'block'; }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
